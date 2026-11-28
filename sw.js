@@ -1,6 +1,6 @@
 /* Telão: guarda o app no navegador pra abrir rápido e funcionar mesmo se a rede do site cair.
    Só mexe em arquivos do próprio site. Troque o número abaixo se quiser forçar uma limpeza. */
-const VERSAO = 'telao-v2';
+const VERSAO = 'telao-v3';
 const BASE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './config.js', './peerjs.min.js'];
 
 self.addEventListener('install', e => {
