@@ -1,0 +1,7 @@
+{
+  "name": "telao-testes",
+  "private": true,
+  "description": "Testes automáticos do Telão (rodam no Chromium com um servidor de salas de mentira)",
+  "scripts": { "test": "node tests/run-all.js" },
+  "devDependencies": { "playwright": "^1.49.0" }
+}

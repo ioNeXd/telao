@@ -1,0 +1,41 @@
+name: Publicar no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Montar o site (baixa o PeerJS pra ficar no mesmo endereço, sem depender de CDN)
+        run: |
+          mkdir -p _site
+          cp index.html sw.js manifest.webmanifest config.js icon.svg icon-192.png icon-512.png _site/
+          curl -fsSL https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js -o _site/peerjs.min.js \
+            || curl -fsSL https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js -o _site/peerjs.min.js
+          test -s _site/peerjs.min.js
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
