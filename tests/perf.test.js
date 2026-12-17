@@ -366,5 +366,43 @@ test('buildEncodingTarget downscales when sender picks lower quality tier and en
   assert.equal(Perf.encodingParamsChanged(tgtStable, 'maintain-framerate-and-resolution', tgtStable), false);
 });
 
+test('shouldAutoRejoin blocks stale root URL refresh and only rejoins matching room hash or file://', () => {
+  const now = 1000000;
+  const recent = { code: 'ABC123', name: 'Ana', t: now - 5000 };
+  const expired = { code: 'ABC123', name: 'Ana', t: now - 31 * 60 * 1000 };
+
+  assert.deepEqual({ ...Perf.shouldAutoRejoin({ last: null, invitedCode: '', isFile: false, now }) }, { rejoin: false, clearStale: false });
+  assert.deepEqual({ ...Perf.shouldAutoRejoin({ last: recent, invitedCode: '', isFile: false, now }) }, { rejoin: false, clearStale: true });
+  assert.deepEqual({ ...Perf.shouldAutoRejoin({ last: recent, invitedCode: 'XYZ999', isFile: false, now }) }, { rejoin: false, clearStale: true });
+  assert.deepEqual({ ...Perf.shouldAutoRejoin({ last: expired, invitedCode: 'ABC123', isFile: false, now }) }, { rejoin: false, clearStale: true });
+  assert.deepEqual({ ...Perf.shouldAutoRejoin({ last: recent, invitedCode: 'ABC123', isFile: false, now }) }, { rejoin: true, clearStale: false });
+  assert.deepEqual({ ...Perf.shouldAutoRejoin({ last: recent, invitedCode: '', isFile: true, now }) }, { rejoin: true, clearStale: false });
+});
+
+test('stepAudioMeter applies fast attack, smooth release, 520ms peak hold, and smooth peak decay', () => {
+  let st = { level: 0, peak: 0, holdMs: 0, zone: 'ok' };
+
+  for (let i = 0; i < 8; i++) st = Perf.stepAudioMeter(st, 0.92, 16.67);
+  assert.ok(st.level > 0.85, `expected fast attack > 0.85, got ${st.level}`);
+  assert.ok(st.peak >= st.level);
+  assert.equal(st.holdMs, 520);
+  assert.equal(st.zone, 'hot');
+
+  const peakAtBurst = st.peak;
+  for (let i = 0; i < 24; i++) st = Perf.stepAudioMeter(st, 0, 16.67);
+  assert.ok(st.level < peakAtBurst * 0.2, `expected level release, got ${st.level}`);
+  assert.equal(st.peak, peakAtBurst, 'peak should stay held during 520ms hold window');
+  assert.ok(st.holdMs > 0 && st.holdMs < 200);
+
+  for (let i = 0; i < 30; i++) st = Perf.stepAudioMeter(st, 0, 16.67);
+  assert.ok(st.peak < peakAtBurst && st.peak > 0.3, `expected smooth mid-decay peak, got ${st.peak}`);
+  assert.ok(st.zone === 'warn' || st.zone === 'ok');
+
+  for (let i = 0; i < 120; i++) st = Perf.stepAudioMeter(st, 0, 16.67);
+  assert.equal(st.level, 0);
+  assert.equal(st.peak, 0);
+  assert.equal(st.zone, 'ok');
+});
+
 
 

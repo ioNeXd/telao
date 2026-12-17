@@ -8,8 +8,8 @@ This document describes the architecture, invariants, testing setup, and critica
 
 - **Project:** Telão — single-file, zero-bundler PWA for live P2P browser screen sharing (Chrome/Edge) built on WebRTC + PeerJS.
 - **Production URL (GitHub Pages):** `https://ionexd.github.io/telao/`
-- **Current UI Version:** `v2.5`
-- **Service Worker Cache (`sw.js`):** `telao-v8`
+- **Current UI Version:** `v3.0`
+- **Service Worker Cache (`sw.js`):** `telao-v12`
 - **UI Languages:** Bilingual **Portuguese (Brazil)** (`pt-BR`, default) and **English (United States)** (`en-US`), toggled via the Brazil/US flag switcher in the lobby and room topbar.
 
 ---
@@ -20,7 +20,7 @@ This document describes the architecture, invariants, testing setup, and critica
 | --- | --- |
 | `index.html` | Complete single-file application (CSS + HTML + `<script id="telao-perf-lib">` pure logic module + runtime JS). |
 | `config.js` | Optional runtime overrides (`window.TELAO_TURN`, `window.TELAO_PEER_OPTS`). Keep empty in public repos (never commit paid secrets). |
-| `sw.js` | PWA Service Worker for offline cache and instant loads. Controlled by `const VERSAO = 'telao-v8'`. |
+| `sw.js` | PWA Service Worker for offline cache and instant loads. Controlled by `const VERSAO = 'telao-v12'`. |
 | `peerjs.min.js` | Local bundled copy of `peerjs@1.5.5` so the app never breaks if external CDNs fail. |
 | `manifest.webmanifest`, `icon.svg`, `icon-192.png`, `icon-512.png` | PWA manifest and app icons. |
 | `server.js` | Minimal Express 5 static server (`npm run dev` / `npm start` on port 3000) serving only whitelisted public assets. |
@@ -36,11 +36,11 @@ This document describes the architecture, invariants, testing setup, and critica
 ## 3. Critical Rules (Do Not Break)
 
 1. **Always bump the Service Worker cache in `sw.js`:**
-   - Whenever `index.html`, `config.js`, or static assets change, increment `const VERSAO = 'telao-vX'` in `sw.js` so browsers invalidate stale caches and trigger the in-app update banner.
+   - Whenever `index.html`, `config.js`, or static assets change, increment `const VERSAO = 'telao-vX'` in `sw.js` so browsers invalidate stale offline caches cleanly in the background.
 2. **Keep visible version badges synchronized:**
    - The UI version badge appears in two places in `index.html`:
-     - Lobby: `<span class="ver-pill" id="appVersion">v2.5</span>`
-     - Room topbar: `<span class="ver-mini">v2.5</span>`
+     - Lobby: `<span class="ver-pill" id="appVersion">v3.0</span>`
+     - Room topbar: `<span class="ver-mini">v3.0</span>`
    - Update both together on every release.
 3. **Custom capture source selector (`.csel` / `#surfaceSel`):**
    - The custom dropdown (`.csel-btn` + `.csel-menu`) wraps `<select id="surfaceSel" class="csel-native">`.
