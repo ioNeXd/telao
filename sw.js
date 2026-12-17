@@ -1,14 +1,16 @@
 /* Telão: guarda o app no navegador pra abrir rápido e funcionar mesmo se a rede do site cair.
    Só mexe em arquivos do próprio site. Troque o número abaixo se quiser forçar uma limpeza. */
-const VERSAO = 'telao-v3';
+const VERSAO = 'telao-v7';
 const BASE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './config.js', './peerjs.min.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(VERSAO)
       .then(c => Promise.all(BASE.map(u => c.add(u).catch(() => {}))))   // arquivo que faltar não trava a instalação
-      .then(() => self.skipWaiting())
   );
+});
+self.addEventListener('message', e => {
+  if (e.data === 'SKIP_WAITING') self.skipWaiting();
 });
 self.addEventListener('activate', e => {
   e.waitUntil(
