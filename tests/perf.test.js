@@ -404,5 +404,17 @@ test('stepAudioMeter applies fast attack, smooth release, 520ms peak hold, and s
   assert.equal(st.zone, 'ok');
 });
 
+test('all window.__telaoFns debug exports are defined in index.html', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const m = html.match(/window\.__telaoFns\s*=\s*\{([^}]+)\}/);
+  assert.ok(m, 'Expected window.__telaoFns export in index.html');
+  const cleaned = m[1].replace(/[A-Za-z_$][\w$]*\s*:\s*[^,]+(?:\([^)]*\))?/g, '');
+  const entries = cleaned.split(',').map(s => s.trim()).filter(s => /^[A-Za-z_$][\w$]*$/.test(s));
+  assert.ok(entries.length >= 25, `Expected >=25 shorthand exports, got ${entries.length}`);
+  for (const entry of entries) {
+    assert.match(html, new RegExp(`(?:function|const|let|var)\\s+${entry}\\b`), `Missing declaration for __telaoFns.${entry}`);
+  }
+});
+
 
 

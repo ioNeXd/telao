@@ -2243,7 +2243,7 @@ const S = {
   myQ: new Map(), viewerQ: new Map(), surface: 'window', solo: false, errlog: [], lastTest: null, lang: 'pt',
   hostPeer: null, hostPid: null, migrating: false, migrateTo: null, locked: false, log: [], gotHistory: false,
 };
-if (window.TELAO_DEBUG) { window.__telao = S; window.__telaoFns = { sendMsg, ensureTile, cycleViewQuality, applyEncoding, startShare, stopShare, swapShare, changeQuality, curQ, setRecon, refreshObsDevices, toggleMinTile, renderEncoderTraffic, renderLatencyLive, syncWatchState, startRec, stopRec, probeCodecCaps, setVolume, renderTurnGuide, toggleNerds, startPoll, runBenchmark, stopBenchmark, showUpdateBanner, runQuickEncoderTest, runPeerSpeedTest, renderBrowserNotice, renderFanoutWarning, showSessionSummary, recordSessionPeerSample, finalizeSessionSummary, setLang: l => applyLang(l, true), applySurfaceFilter, setSurfaceMenuOpen }; }
+if (window.TELAO_DEBUG) { window.__telao = S; window.__telaoFns = { sendMsg, ensureTile, cycleViewQuality, applyEncoding, startShare, stopShare, swapShare, changeQuality, curQ, setRecon, refreshObsDevices, toggleMinTile, renderEncoderTraffic, renderLatencyLive, syncWatchState, startRec, stopRec, probeCodecCaps, setVolume, renderTurnGuide, toggleNerds, startPoll, runBenchmark, stopBenchmark, runQuickEncoderTest, runPeerSpeedTest, renderBrowserNotice, renderFanoutWarning, showSessionSummary, recordSessionPeerSample, finalizeSessionSummary, setLang: l => applyLang(l, true), applySurfaceFilter, setSurfaceMenuOpen }; }
 
 const $ = (sel) => document.querySelector(sel);
 const el = {

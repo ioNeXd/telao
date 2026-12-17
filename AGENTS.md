@@ -9,7 +9,7 @@ This document describes the architecture, invariants, testing setup, and critica
 - **Project:** Telão — single-file, zero-bundler PWA for live P2P browser screen sharing (Chrome/Edge) built on WebRTC + PeerJS.
 - **Production URL (GitHub Pages):** `https://ionexd.github.io/telao/`
 - **Current UI Version:** `v3.0`
-- **Service Worker Cache (`sw.js`):** `telao-v12`
+- **Service Worker Cache (`sw.js`):** `telao-v13`
 - **UI Languages:** Bilingual **Portuguese (Brazil)** (`pt-BR`, default) and **English (United States)** (`en-US`), toggled via the Brazil/US flag switcher in the lobby and room topbar.
 
 ---
@@ -20,7 +20,7 @@ This document describes the architecture, invariants, testing setup, and critica
 | --- | --- |
 | `index.html` | Complete single-file application (CSS + HTML + `<script id="telao-perf-lib">` pure logic module + runtime JS). |
 | `config.js` | Optional runtime overrides (`window.TELAO_TURN`, `window.TELAO_PEER_OPTS`). Keep empty in public repos (never commit paid secrets). |
-| `sw.js` | PWA Service Worker for offline cache and instant loads. Controlled by `const VERSAO = 'telao-v12'`. |
+| `sw.js` | PWA Service Worker for offline cache and instant loads. Controlled by `const VERSAO = 'telao-v13'`. |
 | `peerjs.min.js` | Local bundled copy of `peerjs@1.5.5` so the app never breaks if external CDNs fail. |
 | `manifest.webmanifest`, `icon.svg`, `icon-192.png`, `icon-512.png` | PWA manifest and app icons. |
 | `server.js` | Minimal Express 5 static server (`npm run dev` / `npm start` on port 3000) serving only whitelisted public assets. |
