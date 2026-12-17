@@ -1,55 +1,96 @@
-# Telão no GitHub Pages
+# Telão
 
-Compartilhe a tela com os amigos numa sala, direto do navegador (Chrome ou Edge no PC). Este pacote publica o Telão num endereço fixo com HTTPS, e seus amigos só abrem o link.
+Live peer-to-peer screen sharing for friends right in the browser (Chrome or Edge on desktop) — zero install, zero video server, zero bundler, and installable as a Progressive Web App (PWA).
 
-## Publicar (uns 5 minutos)
+Built for gaming groups who talk on Discord and want crisp, low-latency, high-FPS screen sharing with full control over quality, frame rate, audio isolation, and GPU encoding.
 
-1. No GitHub, crie um repositório **público** (por exemplo `telao`).
-2. Em **Add file > Upload files**, arraste **todos** os arquivos desta pasta, incluindo as pastas `.github` e `tests`. Se o navegador não aceitar a pasta oculta `.github`, use **Add file > Create new file**, digite o nome `.github/workflows/pages.yml` e cole o conteúdo do arquivo de mesmo nome. Depois clique em **Commit changes**.
-3. Em **Settings > Pages**, em *Build and deployment*, escolha **Source: GitHub Actions**.
-4. Abra a aba **Actions** e espere o check verde da publicação (1 a 2 minutos). O endereço fica em **Settings > Pages**, algo como `https://SEU-USUARIO.github.io/telao/`.
-5. Abra o endereço e crie a sala. Use **Copiar link** ou **QR** pra convidar.
+---
 
-Pra atualizar o app depois, troque o `index.html` no GitHub: ele republica sozinho. Se a aba Actions reclamar de versão de alguma ação (`actions/checkout`, `deploy-pages` etc.), troque o número pela mais recente.
+## Key Features
 
-## Sala fixa (link que nunca muda)
+- **Direct P2P WebRTC Streaming + 1-Level Friend Relay**: Video goes directly between browsers via WebRTC + PeerJS. When more than 2 friends watch, extra viewers can relay through a high-capacity friend (scored by available upload bitrate, RTT, and direct path) to protect your GPU and NVENC session budget.
+- **Independent Quality, Fluency (FPS), and Content Mode Controls**:
+  - **Quality**: `Light` (`720p30`, 2.5 Mbps), `Full HD` (`1080p60`, 8 Mbps), `2K` (`1440p60`, 16 Mbps), and `4K` (`2160p60`, 30 Mbps) — enforced via both `track.applyConstraints()` and `RTCRtpSender` `scaleResolutionDownBy` / `maxBitrate`.
+  - **Fluency (FPS)**: `Auto` (from tier), `30 fps`, or `60 fps` decoupled from resolution.
+  - **Content Mode**:
+    - **Game** (`motion` + `maintain-framerate`) for smooth 60 fps action.
+    - **Stable** (`maintain-framerate-and-resolution`, Chrome 144+) with live `getParameters()` read-back verification.
+    - **Text** (`detail` + `maintain-resolution`) for crisp code, text, and fine UI lines (4:4:4/4:2:2 capable on D3D12).
+- **Flexible Capture & Discord-Safe Audio Isolation**:
+  - **App Window**: Requests Chrome 141+ `windowAudio: 'window'` and `restrictOwnAudio: true` anti-echo filtering.
+  - **Entire Screen**: Captures full monitor + system audio (`displaySurface: 'monitor'`, `systemAudio: 'include'`, `restrictOwnAudio: true`).
+  - **OBS Virtual Camera**: Captures OBS video + virtual audio cable (e.g., VB-Cable) for 100% isolated game audio without Discord voices.
+  - Quick preset filter chips inside the source selector dropdown to filter capture sources in one click.
+- **Smart Codec & Encoder Telemetry**:
+  - Per-viewer **HEVC (H.265)** negotiation when both sender and viewer report hardware acceleration, with automatic **H.264** fallback and software **AV1** protection.
+  - Live **Encoder Traffic Light** (`powerEfficientEncoder`, `encoderImplementation`, Chrome 158+/159 `D3D12VideoEncodeAccelerator`, ms/frame vs frame budget).
+  - **Dynacast** (pauses encoding for viewers whose tab is hidden or tile is minimized) and **Adaptive Stream** (scales resolution to viewer tile size with hysteresis).
+  - **NVIDIA GeForce 8-session NVENC Warning** when "All direct" is enabled with 4+ viewers.
+- **Built-in Diagnostics & Utilities**:
+  - **3-second Quick Encoder Test** (local WebRTC loopback, no server required).
+  - **P2P Speed Test with a Friend** (3 MB DataChannel throughput + RTT test with 1-click recommended quality).
+  - **60-second Benchmark Mode** and automatic **End-of-Session Summary** modal.
+  - **Per-Game Profiles** (auto-detected from `track.label`), **Audio Presets** (Music / Voice / Economy + optional `audio/red`), **0–200% Volume Boost**, **Cinema Mode**, **Document Picture-in-Picture**, **Stats for Nerds**, **Recording Timer**, **Moderator Roles & Polls**, and **Fixed Rooms** (`#s-room-name`) with optional room passwords.
+- **Bilingual UI (PT-BR / EN-US)**: Instant Brazil / United States flag switcher in the lobby and room topbar.
 
-Na tela inicial, abra **Sala fixa**, escolha um nome (ex.: `zomboid`) e clique em **Entrar na sala fixa**. O link vira `https://SEU-USUARIO.github.io/telao/#s-zomboid` e serve sempre. Quem chegar primeiro abre a sala, os outros entram nela, e se o dono sair a sala continua com quem ficou. Defina uma **Senha da sala** (campo acima) se quiser que só entre quem sabe.
+---
 
-## Pro FPS do jogo
+## Quick Start (Local Development)
 
-- **Modo jogo** ligado (Ajustes) e **aceleração de hardware** ligada no Chrome (Configurações > Sistema).
-- **Fluidez** separada da resolução: escolha 30 ou 60 fps independente do nível. Em jogo pesado, 1080p30 costuma ser mais estável que 1080p60.
-- Com mais de 2 amigos, os outros recebem **através de um amigo** que já está assistindo, então seu PC codifica o vídeo poucas vezes (Ajustes: *Amigos que recebem direto de mim*).
-- Se a captura sair preta, o app avisa: costuma ser jogo em tela cheia exclusiva. Ponha o jogo em "janela sem bordas".
+Requires **Node.js 20+**.
 
-## Som de um app só, sem a voz do Discord
+```bash
+npm install
+npm run dev
+```
 
-Três caminhos, do mais simples ao mais garantido:
+Open `http://localhost:3000` in Chrome or Edge.
 
-1. **Janela de um app**: versões recentes do Chrome no Windows podem entregar só o som daquela janela. Depende da versão; se não vier, o app avisa.
-2. **Tela inteira** + Discord em outra saída de som (Windows: Configurações > Sistema > Som > Mixer de volume). O Telão captura só a saída padrão.
-3. **Câmera virtual do OBS** (o mais garantido): o OBS captura o jogo e o som **só daquele app** e o Telão pega isso como câmera e microfone.
-   - No OBS 28 ou mais novo, adicione **Captura de jogo** (vídeo) e **Captura de áudio de aplicativo** (escolhendo o jogo).
-   - Instale um cabo de áudio virtual (por exemplo VB-Cable). No OBS, em *Configurações > Áudio > Avançado*, ponha o *Dispositivo de monitoramento* em **CABLE Input**, e em *Propriedades avançadas de áudio* marque a fonte do jogo como **Apenas monitoramento**.
-   - Clique em **Iniciar câmera virtual**.
-   - No Telão, em *Compartilhar*, escolha **Câmera virtual do OBS**, vídeo **OBS Virtual Camera**, áudio **CABLE Output**.
-   - Os nomes variam um pouco com a versão do OBS. O botão **?** ao lado do áudio, dentro da sala, repete esse passo a passo.
+### Running Tests
 
-## Conexão com amigos em rede difícil
+```bash
+# Fast unit tests (pure performance logic + static server security)
+node --test tests/perf.test.js tests/server.test.js
 
-Peça pro amigo clicar em **Testar minha conexão** na tela inicial: o resultado diz se o problema é a rede dele. Dentro da sala, **Ajustes > Copiar relatório** gera um texto pra colar no Discord. Pra melhorar de vez, preencha o servidor de relé (TURN) no `config.js` (contas gratuitas de Metered ou Cloudflare servem).
+# Full Playwright E2E suite (runs Chromium with simulated PeerJS signaling)
+npx playwright install chromium
+npm test
+```
 
-## O que o publicador faz
+---
 
-Baixa o PeerJS na publicação e deixa no mesmo endereço do site, então ninguém depende de servidor de download de terceiros. Deixa o Telão instalável como app (menu do Chrome > *Instalar Telão*) e abrindo do cache até sem internet depois da primeira visita.
+## Deploy to GitHub Pages
 
-## Testes automáticos
+Telão runs as a static zero-bundler site — no build pipeline needed.
 
-A pasta `tests` tem testes que abrem o app no Chromium com um servidor de salas de mentira. No GitHub eles rodam sozinhos a cada alteração (aba Actions, fluxo *Testes*). No seu PC: instale o Node.js e rode `npm install`, `npx playwright install chromium` e `npm test`.
+1. Fork or push this repository to GitHub (public repository).
+2. Go to **Settings > Pages > Build and deployment** and set **Source** to **GitHub Actions**.
+3. Wait for the **Publicar no GitHub Pages** workflow in the **Actions** tab to complete.
+4. Open your published HTTPS URL, create a room, and invite friends with **Copy link** or **QR**.
 
-## Limites
+---
 
-- O vídeo vai direto entre os navegadores (sem servidor de vídeo). Muita gente assistindo pesa no PC de quem transmite, por isso a retransmissão por amigos.
-- Os servidores de sala e de conexão gratuitos são compartilhados e podem oscilar.
-- Salas ficam limitadas a 12 pessoas.
+## Optional TURN & PeerJS Configuration (`config.js`)
+
+If friends behind strict NAT / CGNAT cannot connect directly, configure a free TURN relay (such as **Cloudflare Realtime TURN**, **Metered**, or **ExpressTURN**) in `config.js`:
+
+```js
+window.TELAO_TURN = [
+  {
+    urls: ['turn:turn.example.com:3478?transport=udp', 'turns:turn.example.com:5349?transport=tcp'],
+    username: 'YOUR_USERNAME',
+    credential: 'YOUR_CREDENTIAL',
+  },
+];
+```
+
+> **Security Note:** Never commit paid or static production TURN credentials to a public repository.
+
+---
+
+## Documentation
+
+- [ARCHITECTURE.md](ARCHITECTURE.md) — System topology, WebRTC encoding pipeline, pure performance engine, and PWA design.
+- [AGENTS.md](AGENTS.md) — Engineering conventions, test-sensitive selectors, and critical invariants for contributors and AI agents.
+- [CONTRIBUTING.md](CONTRIBUTING.md) — Local setup, testing checklist, and pull request workflow.
+- [LICENSE](LICENSE) — MIT License.

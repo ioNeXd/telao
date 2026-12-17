@@ -352,4 +352,19 @@ test('summarizeSession formats encoder, degradationPreference, and per-peer stat
   assert.match(rep.text, /- Beto \(enviando\): 59\.5 fps · 8\.0 Mb\/s · perda 0\.20% · RTT 22 ms · H265/);
 });
 
+test('buildEncodingTarget downscales when sender picks lower quality tier and encodingParamsChanged catches empty curDeg', () => {
+  const leve = { height: 720, fps: 30, kbps: 2500, hint: 'motion', degradationPreference: 'maintain-framerate' };
+  const tgt720 = Perf.buildEncodingTarget({ q: leve, cap: {}, scale: 1, capH: 1080, active: true });
+  assert.equal(tgt720.scaleResolutionDownBy, 1.5);
+  assert.equal(tgt720.maxBitrate, 2500000);
+  assert.equal(tgt720.maxFramerate, 30);
+
+  const stable = { height: 1080, fps: 60, kbps: 8000, hint: 'motion', degradationPreference: 'maintain-framerate-and-resolution' };
+  const tgtStable = Perf.buildEncodingTarget({ q: stable, cap: {}, scale: 1, capH: 1080, active: true });
+  assert.equal(Perf.encodingParamsChanged(tgtStable, '', tgtStable), true);
+  assert.equal(Perf.encodingParamsChanged(tgtStable, 'maintain-framerate', tgtStable), true);
+  assert.equal(Perf.encodingParamsChanged(tgtStable, 'maintain-framerate-and-resolution', tgtStable), false);
+});
+
+
 

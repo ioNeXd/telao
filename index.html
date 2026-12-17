@@ -84,6 +84,7 @@ select.input option{background:#151c29;color:var(--text)}
 .lobby-in{width:100%;max-width:1080px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
 .marquee{min-width:0;display:grid;gap:0}
 .brand-lockup{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.brand-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .logo{font-family:var(--font-led);font-weight:900;color:var(--led);line-height:.88;letter-spacing:.04em;
   text-shadow:0 0 22px rgba(255,176,46,.42),0 0 2px rgba(255,176,46,.9)}
 .logo-xl{font-size:clamp(58px,11vw,138px);margin:0}
@@ -91,6 +92,17 @@ select.input option{background:#151c29;color:var(--text)}
   background:rgba(255,176,46,.1);border:1px solid rgba(255,176,46,.28);
   font-size:12px;font-weight:700;letter-spacing:.08em;color:#ffd07d;font-variant-numeric:tabular-nums}
 .ver-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--led);box-shadow:0 0 8px var(--led)}
+.lang-switch{display:inline-flex;align-items:center;gap:3px;padding:3px;border-radius:999px;
+  background:rgba(15,20,31,.82);border:1px solid var(--line-hi)}
+.lang-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;border:1px solid transparent;
+  background:transparent;color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:.04em;cursor:pointer;
+  transition:background .16s ease,border-color .16s ease,color .16s ease,transform .14s cubic-bezier(.22,1,.36,1)}
+.lang-btn:hover{background:rgba(255,255,255,.06);color:var(--text)}
+.lang-btn:active{transform:scale(.95)}
+.lang-btn[aria-pressed="true"]{background:var(--led-soft);border-color:rgba(255,176,46,.52);color:#ffd07d}
+.lang-btn .flag{width:17px;height:12px;border-radius:2px;overflow:hidden;flex:none;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+.lang-switch.compact{padding:2px}
+.lang-switch.compact .lang-btn{padding:3px 7px;font-size:11px;min-height:28px}
 .tagline{font-size:clamp(20px,2.3vw,25px);font-weight:700;line-height:1.32;margin:22px 0 8px;max-width:30ch;text-wrap:balance;letter-spacing:-.01em}
 .sub{color:var(--muted);margin:0 0 28px;max-width:50ch;font-size:15.5px}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
@@ -402,21 +414,34 @@ dialog.qr-dlg::backdrop{background:rgba(4,6,10,.72);backdrop-filter:blur(4px)}
 .csel.is-open .csel-chev{transform:rotate(180deg);color:var(--led)}
 .csel-menu{position:absolute;left:0;bottom:calc(100% + 10px);z-index:45;width:min(420px, calc(100vw - 28px));
   padding:8px;border-radius:15px;background:rgba(16,21,32,.98);backdrop-filter:blur(16px);
-  border:1px solid rgba(255,176,46,.3);box-shadow:0 24px 58px -12px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.04);
+  border:1px solid rgba(255,176,46,.32);box-shadow:0 26px 62px -12px rgba(0,0,0,.92),0 0 0 1px rgba(255,255,255,.05);
   display:grid;gap:5px;transform-origin:bottom left;will-change:transform,opacity;
-  animation:cselIn .26s cubic-bezier(.19,1,.22,1) both}
-@keyframes cselIn{0%{opacity:0;transform:translateY(12px) scale(.93)}100%{opacity:1;transform:translateY(0) scale(1)}}
+  animation:cselIn .28s cubic-bezier(.22,1,.36,1) both}
+@keyframes cselIn{
+  0%{opacity:0;transform:translateY(10px) scale(.94)}
+  65%{opacity:1;transform:translateY(-1px) scale(1.006)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes cselOptIn{
+  0%{opacity:0;transform:translateY(5px) scale(.985)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
 .csel-head{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);padding:4px 8px 2px}
-.csel-count{font-size:10px;font-weight:600;letter-spacing:.04em;color:rgba(255,208,125,.75);font-variant-numeric:tabular-nums}
-.csel-filters{display:flex;flex-wrap:wrap;gap:4px;padding:2px 6px 6px;border-bottom:1px solid var(--line);margin-bottom:2px}
-.csel-chip{padding:4px 8px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);
-  color:var(--muted);font-size:11px;font-weight:600;line-height:1.25;white-space:nowrap;transition:background .16s ease,border-color .16s ease,color .16s ease,transform .12s cubic-bezier(.22,1,.36,1)}
-.csel-chip:hover{background:rgba(255,255,255,.08);border-color:var(--line-hi);color:var(--text)}
-.csel-chip:active{transform:scale(.96)}
-.csel-chip[aria-pressed="true"]{background:var(--led-soft);border-color:rgba(255,176,46,.55);color:var(--led)}
+.csel-count{font-size:10px;font-weight:600;letter-spacing:.04em;color:rgba(255,208,125,.82);font-variant-numeric:tabular-nums}
+.csel-filters{display:flex;flex-wrap:wrap;gap:4px;padding:3px 6px 7px;border-bottom:1px solid var(--line);margin-bottom:2px}
+.csel-chip{padding:4px 8px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.035);
+  color:var(--muted);font-size:11px;font-weight:600;line-height:1.25;white-space:nowrap;cursor:pointer;
+  transition:background .18s cubic-bezier(.22,1,.36,1),border-color .18s ease,color .18s ease,transform .16s cubic-bezier(.22,1,.36,1)}
+.csel-chip:hover{background:rgba(255,255,255,.09);border-color:var(--line-hi);color:var(--text);transform:translateY(-1px)}
+.csel-chip:active{transform:scale(.95)}
+.csel-chip[aria-pressed="true"]{background:var(--led-soft);border-color:rgba(255,176,46,.58);color:var(--led);box-shadow:0 0 0 1px rgba(255,176,46,.15)}
 .csel-opt{display:grid;grid-template-columns:34px 1fr 18px;gap:10px;align-items:center;width:100%;padding:10px;border-radius:10px;
-  border:1px solid transparent;background:transparent;text-align:left;color:var(--text);transition:background .15s,border-color .15s,transform .15s cubic-bezier(.22,1,.36,1)}
-.csel-opt:hover{background:rgba(255,255,255,.05);border-color:var(--line);transform:translateX(2px)}
+  border:1px solid transparent;background:transparent;text-align:left;color:var(--text);cursor:pointer;
+  transition:background .16s ease,border-color .16s ease,transform .18s cubic-bezier(.22,1,.36,1);
+  animation:cselOptIn .22s cubic-bezier(.22,1,.36,1) both}
+.csel-opt:nth-of-type(2){animation-delay:.03s}
+.csel-opt:nth-of-type(3){animation-delay:.06s}
+.csel-opt:hover{background:rgba(255,255,255,.055);border-color:var(--line);transform:translateX(2px) scale(1.005)}
 .csel-opt[aria-selected="true"]{background:var(--led-soft);border-color:rgba(255,176,46,.42)}
 .csel-opt .opt-ico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.05);color:var(--muted);transition:background .14s,color .14s}
 .csel-opt[aria-selected="true"] .opt-ico{background:rgba(255,176,46,.18);color:var(--led)}
@@ -560,7 +585,19 @@ input[type="range"]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;b
     <div class="marquee">
       <div class="brand-lockup">
         <h1 class="logo logo-xl">TELÃO</h1>
-        <span class="ver-pill" id="appVersion" title="Versão atual do Telão">v2.4</span>
+        <div class="brand-meta">
+          <span class="ver-pill" id="appVersion" title="Versão atual do Telão">v2.5</span>
+          <div class="lang-switch" id="lobbyLangSwitch" role="group" aria-label="Idioma / Language">
+            <button type="button" class="lang-btn" data-lang="pt" aria-pressed="true" title="Português (Brasil)">
+              <svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#009c3b"/><polygon points="12,2 21,8 12,14 3,8" fill="#ffdf00"/><circle cx="12" cy="8" r="3.6" fill="#002776"/><path d="M8.7 7.3c2-.9 4.7-.7 6.7.6" fill="none" stroke="#fff" stroke-width=".9"/></svg>
+              <span>PT</span>
+            </button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English (US)">
+              <svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#b22234"/><path d="M0 2.5h24M0 5.5h24M0 8.5h24M0 11.5h24M0 14.5h24" stroke="#fff" stroke-width="1.3"/><rect width="10.5" height="8.6" fill="#3c3b6e"/><g fill="#fff"><circle cx="2" cy="2" r=".6"/><circle cx="5.2" cy="2" r=".6"/><circle cx="8.4" cy="2" r=".6"/><circle cx="3.6" cy="4.3" r=".6"/><circle cx="6.8" cy="4.3" r=".6"/><circle cx="2" cy="6.6" r=".6"/><circle cx="5.2" cy="6.6" r=".6"/><circle cx="8.4" cy="6.6" r=".6"/></g></svg>
+              <span>EN</span>
+            </button>
+          </div>
+        </div>
       </div>
       <p class="tagline">Mostra a tela pra galera ao vivo, direto no navegador.</p>
       <p class="sub">Fica no Discord pra conversar por voz e abre o Telão pra ver a tela de quem está jogando. Não precisa instalar nada.</p>
@@ -627,10 +664,10 @@ input[type="range"]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;b
   <header class="topbar">
     <div class="brand-sm" aria-hidden="true">
       <span class="logo logo-sm">TELÃO</span>
-      <span class="ver-mini">v2.4</span>
+      <span class="ver-mini">v2.5</span>
     </div>
     <div class="plate">
-      <span class="plate-k">SALA</span>
+      <span class="plate-k" id="plateK">SALA</span>
       <span class="plate-code" id="roomCode">---</span>
       <button class="btn btn-ghost" id="copyBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>
@@ -640,6 +677,16 @@ input[type="range"]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;b
     </div>
     <ul class="roster" id="roster" aria-label="Quem está na sala"></ul>
     <div class="top-right">
+      <div class="lang-switch compact" id="roomLangSwitch" role="group" aria-label="Idioma / Language">
+        <button type="button" class="lang-btn" data-lang="pt" aria-pressed="true" title="Português (Brasil)">
+          <svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#009c3b"/><polygon points="12,2 21,8 12,14 3,8" fill="#ffdf00"/><circle cx="12" cy="8" r="3.6" fill="#002776"/><path d="M8.7 7.3c2-.9 4.7-.7 6.7.6" fill="none" stroke="#fff" stroke-width=".9"/></svg>
+          <span>PT</span>
+        </button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English (US)">
+          <svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#b22234"/><path d="M0 2.5h24M0 5.5h24M0 8.5h24M0 11.5h24M0 14.5h24" stroke="#fff" stroke-width="1.3"/><rect width="10.5" height="8.6" fill="#3c3b6e"/><g fill="#fff"><circle cx="2" cy="2" r=".6"/><circle cx="5.2" cy="2" r=".6"/><circle cx="8.4" cy="2" r=".6"/><circle cx="3.6" cy="4.3" r=".6"/><circle cx="6.8" cy="4.3" r=".6"/><circle cx="2" cy="6.6" r=".6"/><circle cx="5.2" cy="6.6" r=".6"/><circle cx="8.4" cy="6.6" r=".6"/></g></svg>
+          <span>EN</span>
+        </button>
+      </div>
       <button class="btn btn-ghost" id="miniBtn" type="button" hidden title="Painel flutuante com chat e controles, por cima do jogo"><span class="lbl">Mini</span></button>
       <button class="btn btn-ghost" id="cinemaBtn" type="button" title="Modo cinema: só os vídeos (tecla T)"><span class="lbl">Cinema</span></button>
       <button class="btn btn-ghost" id="chatBtn" type="button" aria-expanded="false" aria-controls="chat">
@@ -892,7 +939,7 @@ input[type="range"]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;b
           <button class="btn btn-ghost" id="obsRefresh" type="button">Atualizar lista de dispositivos</button>
           <p class="note">O navegador pede permissão pra listar os dispositivos. O Telão só usa o que você escolher aqui. Passo a passo no botão ? ao lado do áudio.</p>
         </div>
-        <div class="audio-row" style="display:flex;align-items:center"><label class="check" id="audioWrap"><input type="checkbox" id="audioChk"> Enviar som do PC inteiro</label><span class="meter" id="audioMeter" hidden title="Nível do som que está saindo"><i></i></span><button class="help-btn" id="audioHelp" type="button" title="Voz do Discord repetida?" aria-label="Ajuda: voz do Discord repetida">?</button></div>
+        <div class="audio-row" style="display:flex;align-items:center"><label class="check" id="audioWrap"><input type="checkbox" id="audioChk"><span id="audioLbl">Enviar som do app</span></label><span class="meter" id="audioMeter" hidden title="Nível do som que está saindo"><i></i></span><button class="help-btn" id="audioHelp" type="button" title="Voz do Discord repetida?" aria-label="Ajuda: voz do Discord repetida">?</button></div>
         <p class="upload" id="uploadEst"></p>
         <div class="fan-warn" id="dockFanWarn" hidden>
           <span id="dockFanWarnText"></span>
@@ -1123,7 +1170,8 @@ input[type="range"]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;b
     const q = opts.q;
     const cap = opts.cap || {};
     const capH = opts.capH || q.height;
-    const scale = Math.round(Math.max(opts.scale || 1, cap.h ? capH / cap.h : 1) * 100) / 100;
+    const targetH = Math.min(q.height || capH, cap.h || Infinity);
+    const scale = Math.round(Math.max(opts.scale || 1, targetH > 0 ? capH / targetH : 1) * 100) / 100;
     const deg = q.degradationPreference || (q.hint === 'motion' ? 'maintain-framerate' : 'maintain-resolution');
     return {
       active: opts.active !== false,
@@ -1141,7 +1189,7 @@ input[type="range"]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;b
     if (curEnc.maxBitrate !== target.maxBitrate) return true;
     if (curEnc.maxFramerate !== target.maxFramerate) return true;
     if (Math.abs((Number(curEnc.scaleResolutionDownBy) || 1) - target.scaleResolutionDownBy) > 0.01) return true;
-    if (target.degradationPreference && curDeg && curDeg !== target.degradationPreference) return true;
+    if (target.degradationPreference && (curDeg || '') !== target.degradationPreference) return true;
     return false;
   }
 
@@ -1669,10 +1717,10 @@ const S = {
   profiles: {}, lastGameLabel: '',
   sessionRec: null, lastSessionSummary: '', lastSpeedRec: null,
   adaptState: { scale: 1, bad: 0, good: 0, lastChangeAt: 0, lastDownAt: 0 },
-  myQ: new Map(), viewerQ: new Map(), surface: 'window', solo: false, errlog: [], lastTest: null,
+  myQ: new Map(), viewerQ: new Map(), surface: 'window', solo: false, errlog: [], lastTest: null, lang: 'pt',
   hostPeer: null, hostPid: null, migrating: false, migrateTo: null, locked: false, log: [], gotHistory: false,
 };
-if (window.TELAO_DEBUG) { window.__telao = S; window.__telaoFns = { sendMsg, ensureTile, cycleViewQuality, applyEncoding, startShare, stopShare, curQ, setRecon, refreshObsDevices, toggleMinTile, renderEncoderTraffic, renderLatencyLive, syncWatchState, startRec, stopRec, probeCodecCaps, setVolume, renderTurnGuide, toggleNerds, startPoll, runBenchmark, stopBenchmark, showUpdateBanner, runQuickEncoderTest, runPeerSpeedTest, renderBrowserNotice, renderFanoutWarning, showSessionSummary, recordSessionPeerSample, finalizeSessionSummary }; }
+if (window.TELAO_DEBUG) { window.__telao = S; window.__telaoFns = { sendMsg, ensureTile, cycleViewQuality, applyEncoding, startShare, stopShare, swapShare, changeQuality, curQ, setRecon, refreshObsDevices, toggleMinTile, renderEncoderTraffic, renderLatencyLive, syncWatchState, startRec, stopRec, probeCodecCaps, setVolume, renderTurnGuide, toggleNerds, startPoll, runBenchmark, stopBenchmark, showUpdateBanner, runQuickEncoderTest, runPeerSpeedTest, renderBrowserNotice, renderFanoutWarning, showSessionSummary, recordSessionPeerSample, finalizeSessionSummary, setLang: l => applyLang(l, true), applySurfaceFilter, setSurfaceMenuOpen }; }
 
 const $ = (sel) => document.querySelector(sel);
 const el = {
@@ -2689,7 +2737,7 @@ async function capture() {
     ...(sup.strictOwnAudio && !sup.restrictOwnAudio ? { strictOwnAudio: true } : {}),
   } : false;
   const opts = {
-    video: { displaySurface: S.surface, height: { ideal: q.height }, frameRate: { ideal: q.fps, max: q.fps } },
+    video: { displaySurface: S.surface, height: { ideal: q.height, max: q.height }, frameRate: { ideal: q.fps, max: q.fps } },
     audio: audioConstraints,
     systemAudio: S.audio && S.surface === 'monitor' ? 'include' : 'exclude',
     windowAudio: S.audio ? (S.surface === 'window' ? 'window' : 'system') : 'exclude',
@@ -2707,8 +2755,9 @@ async function capture() {
     try {
       stream = await navigator.mediaDevices.getDisplayMedia(opts);
     } catch (e1) {
-      if (e1 && e1.name === 'TypeError') {
+      if (e1 && (e1.name === 'TypeError' || e1.name === 'OverconstrainedError')) {
         delete opts.controller; controller = null;
+        opts.video = { displaySurface: S.surface, height: { ideal: q.height }, frameRate: { ideal: q.fps } };
         if (opts.audio && typeof opts.audio === 'object') {
           delete opts.audio.restrictOwnAudio;
           delete opts.audio.strictOwnAudio;
@@ -3127,20 +3176,48 @@ function applyEncoding(call) {
 }
 
 async function changeQuality(key) {
+  const prevQ = S.quality;
   S.quality = key;
   store.set('telao:qualidade', key);
+  let unlockedGameCap = false;
+  if (S.settings.game && (key === 'qhd' || key === 'uhd') && key !== prevQ) {
+    S.settings.game = false;
+    saveSettings();
+    renderSettings();
+    unlockedGameCap = true;
+  }
   renderDock();
-  if (!S.local) return;
+  if (!S.local) {
+    if (unlockedGameCap) {
+      const q = curQ();
+      toast(S.lang === 'en'
+        ? `Game Mode turned off to allow ${q.label} (${q.short}).`
+        : `Modo jogo desligado pra liberar ${q.label} (${q.short}).`, 4200);
+    }
+    return;
+  }
   S.scale = 1;
   S.adaptState = { scale: 1, bad: 0, good: 0, lastChangeAt: Date.now(), lastDownAt: 0 };
   const q = curQ();
   const vt = S.local.getVideoTracks()[0];
   try { vt.contentHint = q.hint; } catch {}
-  try { await vt.applyConstraints({ height: { ideal: q.height }, frameRate: { ideal: q.fps, max: q.fps } }); } catch {}
+  try {
+    await vt.applyConstraints({ height: { ideal: q.height, max: q.height }, frameRate: { ideal: q.fps, max: q.fps } });
+  } catch {
+    try { await vt.applyConstraints({ height: { ideal: q.height }, frameRate: { ideal: q.fps } }); } catch {}
+  }
   for (const call of S.out.values()) applyEncoding(call);
-  const got = vt.getSettings();
-  const note = got.height && got.height < q.height ? ` Sua tela tem ${got.height}p, então esse é o máximo.` : '';
-  toast(`Qualidade agora: ${q.label} (${q.short}).${note}`, note ? 6000 : 3400);
+  const got = (vt && vt.getSettings && vt.getSettings()) || {};
+  const qName = S.lang === 'en' && key === 'leve' ? 'Light' : q.label;
+  const note = got.height && got.height < q.height
+    ? (S.lang === 'en' ? ` Your screen is ${got.height}p, so that is the maximum.` : ` Sua tela tem ${got.height}p, então esse é o máximo.`)
+    : '';
+  const capNote = unlockedGameCap
+    ? (S.lang === 'en' ? ' (Game Mode cap turned off)' : ' (limite do Modo jogo desligado)')
+    : '';
+  toast(S.lang === 'en'
+    ? `Quality now: ${qName} (${q.short})${capNote}.${note}`
+    : `Qualidade agora: ${qName} (${q.short})${capNote}.${note}`, note ? 6000 : 3400);
 }
 
 /* Amostra o codificador (tempo por quadro, hardware, scalabilityMode) e ajusta resolução com histerese + cooldown. */
@@ -3906,6 +3983,16 @@ setInterval(refreshStats, 1000);
  * ------------------------------------------------------------------ */
 function renderBrowserNotice(uaOverride) {
   const res = Perf.checkBrowserVersion(uaOverride || navigator.userAgent || '');
+  const en = S.lang === 'en';
+  const summary = !en ? res.summary : (res.outdated
+    ? `${res.browser} ${res.version} outdated (${res.missing.length} ${res.missing.length === 1 ? 'feature' : 'features'} missing).`
+    : (res.version ? `${res.browser} ${res.version} up to date — HEVC, windowAudio, Stable mode, and D3D12 supported.` : 'Browser detected (update Chrome/Edge to 158+ for HEVC, windowAudio, and D3D12).'));
+  const missing = !en ? res.missing : res.missing.map(m =>
+    m.includes('136') ? 'Below 136: no hardware HEVC (H.265) encoding.'
+    : m.includes('141') ? 'Below 141: no app-only windowAudio or restrictOwnAudio anti-echo filter.'
+    : m.includes('144') ? 'Below 144: no Stable preset (maintain-framerate-and-resolution).'
+    : m.includes('158') ? 'Below 158: missing the new Windows Direct3D 12 encoder (stable in 159).'
+    : m);
   const fill = (box, onlyIfOutdated) => {
     if (!box) return;
     if (onlyIfOutdated && !res.outdated) { box.hidden = true; return; }
@@ -3913,19 +4000,19 @@ function renderBrowserNotice(uaOverride) {
     box.className = 'bwarn' + (res.outdated ? '' : ' ok');
     box.textContent = '';
     const head = document.createElement('div'); head.className = 'bwarn-head';
-    const strong = document.createElement('strong'); strong.textContent = res.summary;
+    const strong = document.createElement('strong'); strong.textContent = summary;
     head.append(strong);
     if (onlyIfOutdated) {
       const close = document.createElement('button');
       close.type = 'button'; close.className = 'btn btn-ghost btn-sm'; close.textContent = '×';
-      close.setAttribute('aria-label', 'Fechar aviso do navegador');
+      close.setAttribute('aria-label', en ? 'Dismiss browser notice' : 'Fechar aviso do navegador');
       close.addEventListener('click', () => { box.hidden = true; });
       head.append(close);
     }
     box.append(head);
-    if (res.missing.length) {
+    if (missing.length) {
       const ul = document.createElement('ul');
-      for (const m of res.missing) { const li = document.createElement('li'); li.textContent = m; ul.append(li); }
+      for (const m of missing) { const li = document.createElement('li'); li.textContent = m; ul.append(li); }
       box.append(ul);
     }
   };
@@ -4949,10 +5036,11 @@ function renderRoster() {
     const targetIsMod = S.mods.has(id);
     const canToggleMod = S.host && id !== S.me;
     const canModerateTarget = canMod() && id !== S.me && !targetIsHost && (S.host || !targetIsMod);
-    if (id === S.me) { const y = document.createElement('span'); y.className = 'you'; y.textContent = 'você'; li.append(y); }
-    if (targetIsHost) { const c = document.createElement('span'); c.className = 'crown'; c.textContent = 'DONO'; c.title = 'Dono da sala. Se sair, o comando passa pra próxima pessoa.'; li.append(c); }
-    else if (targetIsMod && !canToggleMod) { const md = document.createElement('span'); md.className = 'mod'; md.textContent = 'MOD'; md.title = 'Moderador da sala (pode silenciar, remover e gerenciar chat/votação).'; li.append(md); }
-    if (S.mutedPeers.has(id) && !canModerateTarget) { const mt = document.createElement('span'); mt.className = 'muted-tag'; mt.textContent = 'MUDO'; mt.title = 'Silenciado no chat e reações.'; li.append(mt); }
+    const en = S.lang === 'en';
+    if (id === S.me) { const y = document.createElement('span'); y.className = 'you'; y.textContent = en ? 'you' : 'você'; li.append(y); }
+    if (targetIsHost) { const c = document.createElement('span'); c.className = 'crown'; c.textContent = en ? 'HOST' : 'DONO'; c.title = en ? 'Room host. If they leave, host migrates automatically.' : 'Dono da sala. Se sair, o comando passa pra próxima pessoa.'; li.append(c); }
+    else if (targetIsMod && !canToggleMod) { const md = document.createElement('span'); md.className = 'mod'; md.textContent = 'MOD'; md.title = en ? 'Room moderator.' : 'Moderador da sala (pode silenciar, remover e gerenciar chat/votação).'; li.append(md); }
+    if (S.mutedPeers.has(id) && !canModerateTarget) { const mt = document.createElement('span'); mt.className = 'muted-tag'; mt.textContent = en ? 'MUTED' : 'MUDO'; mt.title = en ? 'Muted in chat and reactions.' : 'Silenciado no chat e reações.'; li.append(mt); }
 
     if (canToggleMod) {
       const mb = document.createElement('button');
@@ -4965,7 +5053,7 @@ function renderRoster() {
     if (canModerateTarget) {
       const isMuted = S.mutedPeers.has(id);
       const sb = document.createElement('button');
-      sb.type = 'button'; sb.className = 'mact' + (isMuted ? ' is-muted' : ''); sb.textContent = isMuted ? 'Mudo' : 'Silenciar';
+      sb.type = 'button'; sb.className = 'mact' + (isMuted ? ' is-muted' : ''); sb.textContent = isMuted ? (en ? 'Muted' : 'Mudo') : (en ? 'Mute' : 'Silenciar');
       sb.title = isMuted ? `Liberar ${m.name} no chat` : `Silenciar ${m.name} no chat`;
       sb.setAttribute('aria-label', sb.title);
       sb.addEventListener('click', e => { e.stopPropagation(); sendMsg({ t: 'mutepeer', target: id, muted: !isMuted }); });
@@ -4992,20 +5080,27 @@ function renderRoster() {
     if (m) { t.name = m.name; t.el.querySelector('.who').textContent = m.name; }
   }
   el.emptyHint.textContent = S.roster.size <= 1
-    ? `Manda o código ${fmtCode(S.code)} pra galera entrar. Quando alguém compartilhar, aparece aqui.`
-    : 'Quando alguém clicar em Compartilhar tela, a transmissão aparece aqui.';
+    ? (S.lang === 'en'
+      ? `Share code ${fmtCode(S.code)} so friends can join. When someone shares, it appears here.`
+      : `Manda o código ${fmtCode(S.code)} pra galera entrar. Quando alguém compartilhar, aparece aqui.`)
+    : (S.lang === 'en'
+      ? 'When someone clicks Share screen, the stream will appear here.'
+      : 'Quando alguém clicar em Compartilhar tela, a transmissão aparece aqui.');
   renderPeerSpeedList();
   renderFanoutWarning();
 }
 
 function buildQualitySeg() {
+  const en = S.lang === 'en';
   el.seg.textContent = '';
   for (const [key, q] of Object.entries(QUALITY)) {
     const label = document.createElement('label');
     label.innerHTML = '<input type="radio" name="q"><span><b></b><small></small></span>';
-    label.querySelector('b').textContent = q.label;
+    label.querySelector('b').textContent = (en && key === 'leve') ? 'Light' : q.label;
     label.querySelector('small').textContent = q.short;
-    label.title = `${q.height}p a ${q.fps} fps, até ${mbps(q.kbps)} por pessoa assistindo`;
+    label.title = en
+      ? `${q.height}p at ${q.fps} fps, up to ${mbps(q.kbps)} per viewer`
+      : `${q.height}p a ${q.fps} fps, até ${mbps(q.kbps)} por pessoa assistindo`;
     const input = label.querySelector('input');
     input.value = key;
     input.id = 'q-' + key;
@@ -5014,15 +5109,18 @@ function buildQualitySeg() {
     el.seg.append(label);
   }
 }
-const FPS_OPTS = [[0, 'Auto', 'do nível'], [30, '30', 'fps'], [60, '60', 'fps']];
+const FPS_OPTS = [[0, 'Auto', 'do nível', 'tier default'], [30, '30', 'fps', 'fps'], [60, '60', 'fps', 'fps']];
 function buildFpsSeg() {
+  const en = S.lang === 'en';
   el.fpsSeg.textContent = '';
-  for (const [val, big, small] of FPS_OPTS) {
+  for (const [val, big, smallPt, smallEn] of FPS_OPTS) {
     const label = document.createElement('label');
     label.innerHTML = '<input type="radio" name="fps"><span><b></b><small></small></span>';
     label.querySelector('b').textContent = big;
-    label.querySelector('small').textContent = small;
-    label.title = val ? `Fixar em ${val} fps (a resolução continua a do nível escolhido)` : 'Usar os fps do nível escolhido';
+    label.querySelector('small').textContent = en ? smallEn : smallPt;
+    label.title = val
+      ? (en ? `Lock to ${val} fps (resolution stays on the chosen tier)` : `Fixar em ${val} fps (a resolução continua a do nível escolhido)`)
+      : (en ? 'Use the chosen tier frame rate' : 'Usar os fps do nível escolhido');
     const input = label.querySelector('input');
     input.value = String(val); input.id = 'fps-' + val; input.checked = val === S.fps;
     input.addEventListener('change', () => { if (input.checked) { S.fps = val; store.set('telao:fps', String(val)); changeQuality(S.quality); } });
@@ -5030,23 +5128,24 @@ function buildFpsSeg() {
   }
 }
 const CONTENT_OPTS = [
-  ['game', 'Jogo', 'fluidez'],
-  ['stable', 'Estável', 'fixo 144+'],
-  ['text', 'Texto', 'nitidez'],
+  ['game', 'Jogo', 'fluidez', 'Game', 'motion'],
+  ['stable', 'Estável', 'fixo 144+', 'Stable', 'fixed 144+'],
+  ['text', 'Texto', 'nitidez', 'Text', 'sharp'],
 ];
 function buildContentSeg() {
   if (!el.contentSeg) return;
+  const en = S.lang === 'en';
   el.contentSeg.textContent = '';
-  for (const [val, big, small] of CONTENT_OPTS) {
+  for (const [val, bigPt, smallPt, bigEn, smallEn] of CONTENT_OPTS) {
     const label = document.createElement('label');
     label.innerHTML = '<input type="radio" name="cmode"><span><b></b><small></small></span>';
-    label.querySelector('b').textContent = big;
-    label.querySelector('small').textContent = small;
+    label.querySelector('b').textContent = en ? bigEn : bigPt;
+    label.querySelector('small').textContent = en ? smallEn : smallPt;
     label.title = val === 'text'
-      ? 'Modo Texto/Código: trava nitidez (detail + maintain-resolution), ideal pra código e texto colorido (4:4:4/4:2:2 no D3D12)'
+      ? (en ? 'Text/Code mode: locks sharpness (detail + maintain-resolution), ideal for code and colored text' : 'Modo Texto/Código: trava nitidez (detail + maintain-resolution), ideal pra código e texto colorido (4:4:4/4:2:2 no D3D12)')
       : val === 'stable'
-        ? 'Modo Estável (Chrome 144+): pede maintain-framerate-and-resolution — segura FPS e resolução descartando quadros antes de codificar'
-        : 'Modo Jogo: prioriza fluidez e 60 fps (motion + maintain-framerate)';
+        ? (en ? 'Stable mode (Chrome 144+): requests maintain-framerate-and-resolution and verifies via getParameters()' : 'Modo Estável (Chrome 144+): pede maintain-framerate-and-resolution — segura FPS e resolução descartando quadros antes de codificar')
+        : (en ? 'Game mode: prioritizes fluidity and 60 fps (motion + maintain-framerate)' : 'Modo Jogo: prioriza fluidez e 60 fps (motion + maintain-framerate)');
     const input = label.querySelector('input');
     input.value = val; input.id = 'cmode-' + val; input.checked = val === S.contentMode;
     input.addEventListener('change', () => {
@@ -5059,10 +5158,10 @@ function buildContentSeg() {
         for (const call of S.out.values()) applyEncoding(call);
       }
       toast(val === 'text'
-        ? 'Modo Texto/Código: resolução fixa e nitidez (detail) pra texto e linhas finas.'
+        ? (en ? 'Text/Code mode: fixed resolution and sharpness (detail) for crisp text.' : 'Modo Texto/Código: resolução fixa e nitidez (detail) pra texto e linhas finas.')
         : val === 'stable'
-          ? 'Modo Estável: pedindo maintain-framerate-and-resolution (Chrome 144+) e validando via getParameters().'
-          : 'Modo Jogo: priorizando fluidez (motion) pra segurar os FPS.', 4500);
+          ? (en ? 'Stable mode: requesting maintain-framerate-and-resolution (Chrome 144+) and verifying via getParameters().' : 'Modo Estável: pedindo maintain-framerate-and-resolution (Chrome 144+) e validando via getParameters().')
+          : (en ? 'Game mode: prioritizing fluidity (motion) to hold FPS.' : 'Modo Jogo: priorizando fluidez (motion) pra segurar os FPS.'), 4500);
     });
     el.contentSeg.append(label);
   }
@@ -5085,13 +5184,19 @@ function renderDock() {
     el.noShare.hidden = false;
     return;
   }
+  const en = S.lang === 'en';
   const q = curQ();
   const viewers = Math.max(0, S.roster.size - 1);
   if (viewers === 0) {
-    el.upload.innerHTML = `Até <strong>${mbps(q.kbps)}</strong> de upload por pessoa assistindo.`;
+    el.upload.innerHTML = en
+      ? `Up to <strong>${mbps(q.kbps)}</strong> upload per viewer.`
+      : `Até <strong>${mbps(q.kbps)}</strong> de upload por pessoa assistindo.`;
   } else {
     const need = q.kbps * viewers;
-    el.upload.innerHTML = `Upload necessário: <strong>≈ ${mbps(need)}</strong> (${mbps(q.kbps)} × ${viewers} ${viewers === 1 ? 'amigo' : 'amigos'})` + (need > 25000 ? ' <span style="color:#ffcf6b">Pode passar do seu upload: se travar, use Full HD ou Leve.</span>' : '');
+    const warn = need > 25000 ? (en ? ' <span style="color:#ffcf6b">May exceed your upload: switch to Full HD or Light if it stutters.</span>' : ' <span style="color:#ffcf6b">Pode passar do seu upload: se travar, use Full HD ou Leve.</span>') : '';
+    el.upload.innerHTML = en
+      ? `Estimated upload: <strong>≈ ${mbps(need)}</strong> (${mbps(q.kbps)} × ${viewers} ${viewers === 1 ? 'friend' : 'friends'})${warn}`
+      : `Upload necessário: <strong>≈ ${mbps(need)}</strong> (${mbps(q.kbps)} × ${viewers} ${viewers === 1 ? 'amigo' : 'amigos'})${warn}`;
   }
   const live = !!S.local;
   if (live && (S.out.size || S.relayed.size)) {
@@ -5103,33 +5208,34 @@ function renderDock() {
         const paused = S.viewerPaused.has(id);
         const notes = [];
         if (lv) notes.push(VIEW_LABEL[lv]);
-        if (paused) notes.push('pausado');
+        if (paused) notes.push(en ? 'paused' : 'pausado');
         names.push(nameOf(id) + (notes.length ? ` (${notes.join(' · ')})` : ''));
       } else waiting++;
     }
     for (const [v, r] of S.relayed) {
-      if (r.ok) names.push(`${nameOf(v)} (via ${nameOf(r.relay)}${S.viewerPaused.has(v) ? ' · pausado' : ''})`);
+      if (r.ok) names.push(`${nameOf(v)} (via ${nameOf(r.relay)}${S.viewerPaused.has(v) ? (en ? ' · paused' : ' · pausado') : ''})`);
       else waiting++;
     }
     el.watchers.textContent = '';
     const strong = document.createElement('strong');
-    strong.textContent = `Assistindo (${names.length}): `;
-    el.watchers.append(strong, document.createTextNode((names.join(', ') || 'ninguém ainda') + (waiting ? ` · conectando ${waiting}…` : '')));
+    strong.textContent = en ? `Watching (${names.length}): ` : `Assistindo (${names.length}): `;
+    el.watchers.append(strong, document.createTextNode((names.join(', ') || (en ? 'nobody yet' : 'ninguém ainda')) + (waiting ? (en ? ` · connecting ${waiting}…` : ` · conectando ${waiting}…`) : '')));
     el.watchers.hidden = false;
   } else el.watchers.hidden = true;
   el.share.className = 'btn ' + (live ? 'btn-stop' : 'btn-led');
-  el.share.innerHTML = live ? `${ICON.stop} Parar` : `${ICON.share} Compartilhar tela`;
+  el.share.innerHTML = live ? `${ICON.stop} ${en ? 'Stop' : 'Parar'}` : `${ICON.share} ${en ? 'Share screen' : 'Compartilhar tela'}`;
   el.pause.hidden = !live;
-  el.pause.innerHTML = S.paused ? `${ICON.play} Voltar ao vivo` : `${ICON.pause} Pausar`;
-  el.pause.title = S.paused ? 'Voltar a mostrar sua tela' : 'Esconder sua tela sem cair (ex.: pra digitar senha)';
+  el.pause.innerHTML = S.paused ? `${ICON.play} ${en ? 'Resume' : 'Voltar ao vivo'}` : `${ICON.pause} ${en ? 'Pause' : 'Pausar'}`;
+  el.pause.title = S.paused ? (en ? 'Resume showing your screen' : 'Voltar a mostrar sua tela') : (en ? 'Hide your screen without dropping the call' : 'Esconder sua tela sem cair (ex.: pra digitar senha)');
   el.pause.classList.toggle('is-on', S.paused);
   el.swap.hidden = !live;
-  el.swap.innerHTML = `${ICON.swap} Trocar tela`;
+  el.swap.innerHTML = `${ICON.swap} ${en ? 'Switch screen' : 'Trocar tela'}`;
   el.onAir.hidden = !live;
-  el.onAir.textContent = S.paused ? 'PAUSADO' : 'AO VIVO';
+  el.onAir.textContent = S.paused ? (en ? 'PAUSED' : 'PAUSADO') : (en ? 'LIVE' : 'AO VIVO');
   el.onAir.classList.toggle('is-paused', S.paused);
-  el.audioWrap.title = live ? 'Liga/desliga o som que sai agora (se ainda não estava enviando som, abre a escolha de tela de novo)' : '';
+  el.audioWrap.title = live ? (en ? 'Toggle outgoing audio (if audio was not captured yet, reopens picker)' : 'Liga/desliga o som que sai agora (se ainda não estava enviando som, abre a escolha de tela de novo)') : '';
   for (const input of el.seg.querySelectorAll('input')) input.checked = input.value === S.quality;
+  if (el.fpsSeg) for (const input of el.fpsSeg.querySelectorAll('input')) input.checked = Number(input.value) === S.fps;
   if (el.contentSeg) for (const input of el.contentSeg.querySelectorAll('input')) input.checked = input.value === S.contentMode;
   renderTurnGuide();
   renderFanoutWarning();
@@ -5187,14 +5293,14 @@ function enterRoom() {
   el.lobby.hidden = true;
   el.room.hidden = false;
   el.roomCode.textContent = fmtCode(S.code);
-  el.copyLabel.textContent = IS_FILE ? 'Copiar código' : 'Copiar link';
+  el.copyLabel.textContent = S.lang === 'en' ? (IS_FILE ? 'Copy code' : 'Copy link') : (IS_FILE ? 'Copiar código' : 'Copiar link');
   if (!IS_FILE) { try { history.replaceState(null, '', '#' + S.code); } catch {} }
   document.title = `Telão · ${fmtCode(S.code)}`;
   sstore.set('telao:last', JSON.stringify({ code: S.code, name: S.name, pass: S.pass || '', t: Date.now() }));
   holdAwake();
   renderRoster(); renderDock(); renderSettings(); renderPoll(); layout();
   sendLocalCaps();
-  if (S.host) toast('Sala criada. Manda o código pra galera entrar.');
+  if (S.host) toast(S.lang === 'en' ? 'Room created. Share the code with your friends.' : 'Sala criada. Manda o código pra galera entrar.');
 }
 
 function teardown() {
@@ -5465,9 +5571,16 @@ async function refreshObsDevices(ask) {
   S.obsVideo = el.obsVideo.value; S.obsAudio = el.obsAudio.value;
 }
 const SURFACE_META = {
-  window:  { title: 'Janela de um app',      sub: 'Som só do app, se o Chrome oferecer' },
-  monitor: { title: 'Tela inteira',          sub: 'Mostra o monitor todo e leva o som do PC' },
-  obs:     { title: 'Câmera virtual do OBS', sub: 'Captura jogo + som de um app só via OBS' },
+  pt: {
+    window:  { title: 'Janela de um app',      sub: 'Som só do app, se o Chrome oferecer',     audioLbl: 'Enviar som do app' },
+    monitor: { title: 'Tela inteira',          sub: 'Mostra o monitor todo e leva o som do PC', audioLbl: 'Enviar som do PC inteiro' },
+    obs:     { title: 'Câmera virtual do OBS', sub: 'Captura jogo + som de um app só via OBS',  audioLbl: 'Enviar áudio do OBS' },
+  },
+  en: {
+    window:  { title: 'App window',         sub: 'App-only audio if Chrome supports it',         audioLbl: 'Share app audio' },
+    monitor: { title: 'Entire screen',      sub: 'Shares full monitor and system PC audio',      audioLbl: 'Share full PC audio' },
+    obs:     { title: 'OBS Virtual Camera', sub: 'Captures game + isolated app audio via OBS',   audioLbl: 'Share OBS audio' },
+  },
 };
 const surfaceCsel = $('#surfaceCsel'), surfaceBtn = $('#surfaceBtn'), surfaceMenu = $('#surfaceMenu'), surfaceFilters = $('#surfaceFilters'), surfaceCount = $('#surfaceCount');
 const surfaceIco = $('#surfaceIco'), surfaceTitle = $('#surfaceTitle'), surfaceSub = $('#surfaceSub');
@@ -5488,7 +5601,7 @@ function applySurfaceFilter(filter) {
     opt.hidden = hide;
     if (!hide) shown++;
   });
-  if (surfaceCount) surfaceCount.textContent = `${shown} de ${opts.length}`;
+  if (surfaceCount) surfaceCount.textContent = S.lang === 'en' ? `${shown} of ${opts.length}` : `${shown} de ${opts.length}`;
 }
 function setSurfaceMenuOpen(open) {
   if (!surfaceCsel || !surfaceMenu || !surfaceBtn) return;
@@ -5499,12 +5612,22 @@ function setSurfaceMenuOpen(open) {
 }
 function syncSurfaceCustom() {
   if (!surfaceMenu) return;
-  const meta = SURFACE_META[S.surface] || SURFACE_META.window;
+  const langMeta = SURFACE_META[S.lang] || SURFACE_META.pt;
+  const meta = langMeta[S.surface] || langMeta.window;
   if (surfaceTitle) surfaceTitle.textContent = meta.title;
   if (surfaceSub) surfaceSub.textContent = meta.sub;
+  const audioLbl = $('#audioLbl');
+  if (audioLbl) audioLbl.textContent = meta.audioLbl;
   surfaceMenu.querySelectorAll('.csel-opt').forEach(opt => {
     const active = opt.dataset.val === S.surface;
     opt.setAttribute('aria-selected', String(active));
+    const om = langMeta[opt.dataset.val];
+    if (om) {
+      const b = opt.querySelector('.opt-copy b');
+      const sm = opt.querySelector('.opt-copy small');
+      if (b) b.textContent = om.title;
+      if (sm) sm.textContent = om.sub;
+    }
     if (active && surfaceIco) {
       const ico = opt.querySelector('.opt-ico');
       if (ico) surfaceIco.innerHTML = ico.innerHTML;
@@ -5526,10 +5649,12 @@ if (surfaceBtn && surfaceMenu) {
     const opt = e.target.closest('.csel-opt');
     if (!opt) return;
     const val = opt.dataset.val;
+    const prev = S.surface;
     setSurfaceMenuOpen(false);
     if (el.surfaceSel.value !== val) {
       el.surfaceSel.value = val;
       el.surfaceSel.dispatchEvent(new Event('change', { bubbles: true }));
+      if (S.local && val !== 'obs' && prev !== val) swapShare();
     }
     surfaceBtn.focus();
   });
@@ -5551,13 +5676,15 @@ if (surfaceBtn && surfaceMenu) {
 function applySurfaceUi() { el.obsBox.hidden = S.surface !== 'obs'; syncSurfaceCustom(); }
 el.obsVideo.addEventListener('change', () => { S.obsVideo = el.obsVideo.value; store.set('telao:obsv', S.obsVideo); });
 el.obsAudio.addEventListener('change', () => { S.obsAudio = el.obsAudio.value; store.set('telao:obsa', S.obsAudio); });
-el.obsRefresh.addEventListener('click', () => refreshObsDevices(true).catch(() => toast('Não consegui listar os dispositivos.')));
+el.obsRefresh.addEventListener('click', () => refreshObsDevices(true).catch(() => toast(S.lang === 'en' ? 'Could not list devices.' : 'Não consegui listar os dispositivos.')));
 el.surfaceSel.addEventListener('change', () => {
   S.surface = ['monitor', 'obs'].includes(el.surfaceSel.value) ? el.surfaceSel.value : 'window';
   applySurfaceUi();
-  if (S.surface === 'obs') { refreshObsDevices(true).catch(() => {}); store.set('telao:surface', 'obs'); toast('Modo OBS: escolha a câmera virtual e o cabo de áudio. O botão ? tem o passo a passo.', 6000); return; }
+  if (S.surface === 'obs') { refreshObsDevices(true).catch(() => {}); store.set('telao:surface', 'obs'); toast(S.lang === 'en' ? 'OBS mode: pick your virtual camera and audio cable. Click ? for the step-by-step guide.' : 'Modo OBS: escolha a câmera virtual e o cabo de áudio. O botão ? tem o passo a passo.', 6000); return; }
   store.set('telao:surface', S.surface);
-  toast(S.surface === 'window' ? 'Modo janela: escolha o app do jogo. O som só do app depende da versão do Chrome.' : 'Modo tela inteira: leva o som do PC todo, inclusive o Discord.', 5000);
+  toast(S.surface === 'window'
+    ? (S.lang === 'en' ? 'Window mode: pick your game app. App-only audio depends on your Chrome version.' : 'Modo janela: escolha o app do jogo. O som só do app depende da versão do Chrome.')
+    : (S.lang === 'en' ? 'Entire screen mode: shares your full monitor and PC system audio.' : 'Modo tela inteira: leva o som do PC todo, inclusive o Discord.'), 5000);
 });
 el.audioHelp.addEventListener('click', () => {
   setSettingsOpen(true);
@@ -5685,10 +5812,224 @@ if (!Perf.AUDIO_PRESETS[S.settings.audioPreset]) S.settings.audioPreset = 'music
 S.fps = [0, 30, 60].includes(Number(store.get('telao:fps'))) ? Number(store.get('telao:fps')) : 0;
 const savedCmode = store.get('telao:cmode');
 S.contentMode = ['game', 'stable', 'text'].includes(savedCmode) ? savedCmode : 'game';
+/* ------------------------------------------------------------------ *
+ *  Idioma (PT-BR / EN-US)
+ * ------------------------------------------------------------------ */
+const I18N_UI = {
+  pt: {
+    tagline: 'Mostra a tela pra galera ao vivo, direto no navegador.',
+    sub: 'Fica no Discord pra conversar por voz e abre o Telão pra ver a tela de quem está jogando. Não precisa instalar nada.',
+    step1: 'Alguém cria a sala e manda o código pro grupo.',
+    step2: 'A galera entra com o mesmo código (ou pelo link).',
+    step3Html: 'Quem vai mostrar clica em <strong>Compartilhar tela</strong>. Dá pra mais de um ao mesmo tempo.',
+    nameLbl: 'Seu nome', namePh: 'Ex.: João',
+    passLbl: 'Senha da sala (opcional)', passPh: 'Vazio = sem senha. Vale pra criar e pra entrar',
+    newRoomH: 'Nova sala', newRoomHint: 'Você abre a sala e ela fica de pé enquanto você estiver nela.', createBtn: 'Criar sala',
+    orTxt: 'ou',
+    joinRoomH: 'Entrar numa sala', joinRoomHint: 'Digite o código que te mandaram.', joinBtn: 'Entrar',
+    fixedSum: 'Sala fixa (um link que nunca muda)',
+    fixedHint: 'Escolha um nome e todo mundo entra sempre pelo mesmo link. Quem chegar primeiro abre a sala e os outros entram nela. Se o dono sair, a sala continua com quem ficou. Use a senha acima se quiser proteger.',
+    fixedNameLbl: 'Nome da sala', fixedNamePh: 'ex.: zomboid', fixedBtn: 'Entrar na sala fixa',
+    testBtn: 'Testar minha conexão', quickEncBtn: 'Testar codificador (3 s)',
+    foot: 'Vídeo criptografado de ponta a ponta pelo próprio navegador (WebRTC). Nada fica gravado no servidor.',
+    plateK: 'SALA', copyLabel: 'Copiar link', miniLbl: 'Mini', cinemaLbl: 'Cinema', chatLbl: 'Chat', setLbl: 'Ajustes', leaveLbl: 'Sair',
+    noSignal: 'SEM SINAL', nobodySharing: 'Ninguém está compartilhando ainda.',
+    emptyHintEmpty: 'Quando alguém clicar em Compartilhar tela, a transmissão aparece aqui.',
+    qLabel: 'Qualidade', fpsLabel: 'Fluidez', modeLabel: 'Modo', shareSrcLbl: 'Compartilhar',
+    cselHead: 'Origem da tela',
+    chips: { all: 'Todas', game: 'Jogo / App', audio: 'Som isolado', screen: 'Tela / PC', obs: 'OBS / Virtual' },
+    obsRefresh: 'Atualizar lista de dispositivos',
+    dockFanReset: 'Usar 2 direto', fanReset: 'Voltar pra 2 direto',
+    chatTitle: 'Chat da sala', chatPoll: 'Votar', chatInputPh: 'Mandar mensagem', chatSend: 'Enviar',
+    chatHello: 'As mensagens aparecem aqui. Só quem está na sala vê, e nada fica salvo.',
+    noShare: 'Pra compartilhar a tela, abra no computador (Chrome ou Edge). Daqui você assiste e reage normalmente.',
+    cinemaExit: 'Sair do cinema (T)',
+    qrTitle: 'Convidar pra sala', qrCopy: 'Copiar link', qrShare: 'Compartilhar', qrClose: 'Fechar',
+    sessTitle: 'Resumo da sessão', sessNote: 'Compare esses números entre sessões pra ver o efeito real de cada ajuste (codec, qualidade, modo e rede).',
+    sessCopy: 'Copiar resumo', sessClose: 'Fechar',
+    updHtml: '<strong>Versão nova disponível!</strong> Clique pra atualizar o Telão.', updBtn: 'Atualizar',
+    setHeaders: [
+      'Atraso das telas que você assiste',
+      'Vídeo, codec e desempenho',
+      'Perfis por jogo',
+      'Áudio da transmissão',
+      'Sala e moderação',
+      'Diagnóstico, navegador, testes & benchmark',
+      'Relé próprio (Cloudflare TURN)',
+      'Voz do Discord repetida?',
+      'Exibição',
+      'Atalhos de teclado',
+    ],
+    setBtns: {
+      recheckCapsBtn: 'Testar', saveProfileBtn: 'Salvar atual', startPollBtn: 'Abrir votação: quem transmite agora?',
+      quickEncRoomBtn: 'Testar agora', peerSpeedBtn: 'Medir', benchBtn: 'Iniciar teste',
+      benchCopyBtn: 'Copiar relatório do benchmark', sessionLastBtn: 'Ver resumo da última sessão',
+      reportBtn: 'Copiar relatório de conexão', perfTipClose: 'Entendi',
+    },
+  },
+  en: {
+    tagline: 'Share your screen live with friends, right in the browser.',
+    sub: 'Stay on Discord for voice chat and open Telão to watch who is playing. Nothing to install.',
+    step1: 'Someone creates a room and shares the code with the group.',
+    step2: 'Everyone joins using the same code (or invite link).',
+    step3Html: 'Click <strong>Share screen</strong> to go live. Multiple friends can stream at once.',
+    nameLbl: 'Your name', namePh: 'e.g., Alex',
+    passLbl: 'Room password (optional)', passPh: 'Empty = no password. Used to create and join',
+    newRoomH: 'New room', newRoomHint: 'You host the room and it stays open while you are in it.', createBtn: 'Create room',
+    orTxt: 'or',
+    joinRoomH: 'Join a room', joinRoomHint: 'Enter the code your friend sent you.', joinBtn: 'Join',
+    fixedSum: 'Fixed room (a link that never changes)',
+    fixedHint: 'Pick a room name so everyone can always join via the same link. First person opens the room, and if the host leaves it migrates automatically. Set a password above to lock it.',
+    fixedNameLbl: 'Room name', fixedNamePh: 'e.g., zomboid', fixedBtn: 'Join fixed room',
+    testBtn: 'Test my connection', quickEncBtn: 'Test encoder (3 s)',
+    foot: 'End-to-end encrypted peer-to-peer video via WebRTC. Nothing is recorded on any server.',
+    plateK: 'ROOM', copyLabel: 'Copy link', miniLbl: 'Mini', cinemaLbl: 'Cinema', chatLbl: 'Chat', setLbl: 'Settings', leaveLbl: 'Leave',
+    noSignal: 'NO SIGNAL', nobodySharing: 'Nobody is sharing yet.',
+    emptyHintEmpty: 'When someone clicks Share screen, the stream will appear here.',
+    qLabel: 'Quality', fpsLabel: 'Fluency', modeLabel: 'Mode', shareSrcLbl: 'Share',
+    cselHead: 'Capture source',
+    chips: { all: 'All', game: 'Game / App', audio: 'Isolated audio', screen: 'Screen / PC', obs: 'OBS / Virtual' },
+    obsRefresh: 'Refresh device list',
+    dockFanReset: 'Use 2 direct', fanReset: 'Switch to 2 direct',
+    chatTitle: 'Room chat', chatPoll: 'Poll', chatInputPh: 'Send a message', chatSend: 'Send',
+    chatHello: 'Messages appear here. Only people in the room can see them, and nothing is saved.',
+    noShare: 'To share your screen, open Telão on a desktop browser (Chrome or Edge). You can still watch and react here.',
+    cinemaExit: 'Exit cinema (T)',
+    qrTitle: 'Invite to room', qrCopy: 'Copy link', qrShare: 'Share', qrClose: 'Close',
+    sessTitle: 'Session summary', sessNote: 'Compare these numbers across sessions to see the real impact of each setting (codec, quality, mode, and network).',
+    sessCopy: 'Copy summary', sessClose: 'Close',
+    updHtml: '<strong>New version available!</strong> Click to update Telão.', updBtn: 'Update',
+    setHeaders: [
+      'Playback latency for streams you watch',
+      'Video, codec & performance',
+      'Per-game profiles',
+      'Stream audio',
+      'Room & moderation',
+      'Diagnostics, browser, tests & benchmark',
+      'Custom TURN relay (Cloudflare TURN)',
+      'Echoing Discord voices?',
+      'Display',
+      'Keyboard shortcuts',
+    ],
+    setBtns: {
+      recheckCapsBtn: 'Test', saveProfileBtn: 'Save current', startPollBtn: 'Start poll: who streams next?',
+      quickEncRoomBtn: 'Test now', peerSpeedBtn: 'Measure', benchBtn: 'Start test',
+      benchCopyBtn: 'Copy benchmark report', sessionLastBtn: 'View last session summary',
+      reportBtn: 'Copy connection report', perfTipClose: 'Got it',
+    },
+  },
+};
+
+function applyLang(lang, persist = true) {
+  const next = lang === 'en' ? 'en' : 'pt';
+  S.lang = next;
+  if (persist) store.set('telao:lang', next);
+  document.documentElement.lang = next === 'en' ? 'en-US' : 'pt-BR';
+  const t = I18N_UI[next];
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.setAttribute('aria-pressed', String(b.dataset.lang === next));
+  });
+  const setTxt = (sel, txt) => { const n = $(sel); if (n && txt != null) n.textContent = txt; };
+  const setPh = (sel, txt) => { const n = $(sel); if (n && txt != null) n.placeholder = txt; };
+
+  setTxt('.tagline', t.tagline);
+  setTxt('.sub', t.sub);
+  const steps = document.querySelectorAll('.steps li span');
+  if (steps[0]) steps[0].textContent = t.step1;
+  if (steps[1]) steps[1].textContent = t.step2;
+  if (steps[2]) steps[2].innerHTML = t.step3Html;
+  setTxt('label[for="nameInput"]', t.nameLbl); setPh('#nameInput', t.namePh);
+  setTxt('label[for="passInput"]', t.passLbl); setPh('#passInput', t.passPh);
+  const splitH = document.querySelectorAll('.split h2');
+  const splitHints = document.querySelectorAll('.split .hint');
+  if (splitH[0]) splitH[0].textContent = t.newRoomH;
+  if (splitHints[0]) splitHints[0].textContent = t.newRoomHint;
+  setTxt('#createBtn', t.createBtn);
+  setTxt('.split .or', t.orTxt);
+  if (splitH[1]) splitH[1].textContent = t.joinRoomH;
+  if (splitHints[1]) splitHints[1].textContent = t.joinRoomHint;
+  setTxt('#joinBtn', t.joinBtn);
+  setTxt('#fixedBox summary', t.fixedSum);
+  setTxt('#fixedBox .hint', t.fixedHint);
+  setTxt('label[for="fixedName"]', t.fixedNameLbl); setPh('#fixedName', t.fixedNamePh);
+  setTxt('#fixedBtn', t.fixedBtn);
+  if (el.testBtn && !el.testBtn.disabled) el.testBtn.textContent = t.testBtn;
+  if (el.quickEncBtn && !el.quickEncBtn.disabled) el.quickEncBtn.textContent = t.quickEncBtn;
+  setTxt('.card .foot', t.foot);
+
+  setTxt('#plateK', t.plateK);
+  setTxt('#copyLabel', t.copyLabel);
+  setTxt('#miniBtn .lbl', t.miniLbl);
+  setTxt('#cinemaBtn .lbl', t.cinemaLbl);
+  setTxt('#chatBtn .lbl', t.chatLbl);
+  setTxt('#setBtn .lbl', t.setLbl);
+  setTxt('#leaveBtn .lbl', t.leaveLbl);
+
+  setTxt('.nosignal-led', t.noSignal);
+  setTxt('.nosignal p strong', t.nobodySharing);
+  if (el.emptyHint) {
+    el.emptyHint.textContent = S.roster.size <= 1 && S.code
+      ? (next === 'en' ? `Share code ${fmtCode(S.code)} so friends can join. When someone shares, it appears here.` : `Manda o código ${fmtCode(S.code)} pra galera entrar. Quando alguém compartilhar, aparece aqui.`)
+      : t.emptyHintEmpty;
+  }
+
+  setTxt('#qLabel', t.qLabel);
+  setTxt('#fpsLabel', t.fpsLabel);
+  setTxt('#modeLabel', t.modeLabel);
+  setTxt('#surfWrap > .label', t.shareSrcLbl);
+  setTxt('#surfaceMenu .csel-head > span:first-child', t.cselHead);
+  if (surfaceFilters) {
+    surfaceFilters.querySelectorAll('.csel-chip').forEach(btn => {
+      const k = btn.dataset.filter;
+      if (t.chips[k]) btn.textContent = t.chips[k];
+    });
+  }
+  setTxt('#obsRefresh', t.obsRefresh);
+  setTxt('#dockFanResetBtn', t.dockFanReset);
+  setTxt('#fanResetBtn', t.fanReset);
+
+  setTxt('.chat-head strong', t.chatTitle);
+  setTxt('#chatPollBtn', t.chatPoll);
+  setPh('#chatInput', t.chatInputPh);
+  setTxt('#chatSendBtn', t.chatSend);
+  setTxt('#chatList .hello', t.chatHello);
+  setTxt('#noShare', t.noShare);
+  setTxt('#cinemaExit', t.cinemaExit);
+
+  setTxt('#qrDlg h3', t.qrTitle);
+  setTxt('#qrCopy', t.qrCopy);
+  setTxt('#qrShare', t.qrShare);
+  setTxt('#qrClose', t.qrClose);
+  setTxt('#sessionDlg h3', t.sessTitle);
+  setTxt('#sessionDlg .note', t.sessNote);
+  setTxt('#sessionCopyBtn', t.sessCopy);
+  setTxt('#sessionCloseBtn', t.sessClose);
+  const updSpan = $('#updateBanner > span');
+  if (updSpan) updSpan.innerHTML = t.updHtml;
+  setTxt('#updateReloadBtn', t.updBtn);
+
+  const secLabels = document.querySelectorAll('#settings .pop-sec > .label');
+  t.setHeaders.forEach((h, i) => { if (secLabels[i]) secLabels[i].textContent = h; });
+  for (const [id, label] of Object.entries(t.setBtns)) {
+    const b = $('#' + id);
+    if (b && !b.disabled) b.textContent = label;
+  }
+
+  buildQualitySeg();
+  buildFpsSeg();
+  buildContentSeg();
+  syncSurfaceCustom();
+  applySurfaceFilter(surfaceFilter);
+  renderBrowserNotice();
+  if (S.code) renderRoster();
+  renderDock();
+}
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => applyLang(btn.dataset.lang, true));
+});
+
 loadProfiles();
-buildQualitySeg();
-buildFpsSeg();
-buildContentSeg();
+applyLang(store.get('telao:lang') === 'en' ? 'en' : 'pt', false);
 buildReactBar();
 renderBrowserNotice();
 renderSettings();
